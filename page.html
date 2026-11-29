@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The World in One Day — Sunday 29 November 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1024px; height: 1024px; }
+  body { background: #f8f4e9; color: #1c1c1c;
+    font-family: Arial, Helvetica, "DejaVu Sans", sans-serif; }
+  .page { width: 1024px; height: 1024px; padding: 8px 12px 6px;
+    display: flex; flex-direction: column; gap: 5px; overflow: hidden; }
+
+  /* ---------- Masthead ---------- */
+  .masthead { background: #0e2a4e; color: #fff; text-align: center;
+    padding: 8px 12px 6px; border-bottom: 4px solid #c9a227; flex: 0 0 auto; }
+  .masthead h1 { font-family: Georgia, "Times New Roman", "DejaVu Serif", serif;
+    font-size: 42px; letter-spacing: 3px; line-height: 1; }
+  .masthead .date { color: #e8c33a; font-size: 19px; font-weight: bold;
+    letter-spacing: 4px; margin-top: 5px; }
+  .masthead .sub { font-size: 11.5px; color: #cdd8e6; margin-top: 4px;
+    letter-spacing: 1px; }
+
+  /* ---------- Leads ---------- */
+  .leads { display: flex; gap: 8px; flex: 0 0 auto; }
+  .lead { flex: 1; background: #fff; border: 1px solid #d8d0b8;
+    border-top: 4px solid #0e2a4e; padding: 6px 9px 5px; }
+  .lead .kicker { font-size: 10px; font-weight: bold; letter-spacing: 2px;
+    color: #8a1f1f; }
+  .lead .kicker .tag { background: #8a1f1f; color: #fff; padding: 1px 5px;
+    letter-spacing: 1px; margin-left: 4px; }
+  .lead h2 { font-family: Georgia, "Times New Roman", "DejaVu Serif", serif;
+    font-size: 16.5px; line-height: 1.15; margin: 3px 0 3px; }
+  .lead p { font-size: 10.5px; line-height: 1.35; color: #444; }
+
+  /* ---------- Scene strip ---------- */
+  .scenes { display: flex; gap: 8px; flex: 0 0 auto; }
+  .scene { flex: 1; background: #fdfbf3; border: 1px solid #d8d0b8;
+    text-align: center; padding: 4px 0 3px; }
+  .scene svg { display: block; margin: 0 auto; }
+  .scene .cap { font-size: 9.5px; font-weight: bold; letter-spacing: 2px;
+    color: #0e2a4e; margin-top: 1px; }
+
+  /* ---------- Map ---------- */
+  .map { background: #eef4f8; border: 1px solid #c8d4de; padding: 3px 8px 2px;
+    flex: 0 0 auto; }
+  .map .map-title { text-align: center; font-size: 10px; font-weight: bold;
+    letter-spacing: 3px; color: #0e2a4e; }
+  .map svg { display: block; width: 100%; height: 46px; }
+  .map .legend { text-align: center; font-size: 8.5px; color: #556;
+    letter-spacing: 0.4px; }
+
+  /* ---------- Region grid ---------- */
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px;
+    flex: 0 0 auto; }
+  .region { background: #fff; border: 1px solid #d8d0b8; padding: 0 0 5px; }
+  .region h3 { color: #fff; font-size: 11px; letter-spacing: 1.5px;
+    padding: 3px 8px; display: flex; justify-content: space-between; }
+  .region h3 .n { font-weight: normal; font-size: 10px; }
+  .region ul { list-style: none; padding: 4px 8px 0; }
+  .region li { margin-bottom: 3px; }
+  .region li b { font-size: 11px; line-height: 1.2; display: block;
+    font-weight: bold; }
+  .region li span { font-size: 10px; line-height: 1.25; color: #555;
+    display: block; }
+  .region li.note { font-size: 10.5px; font-style: italic; color: #666;
+    line-height: 1.3; }
+  .c-na h3 { background: #a93226; } .c-sa h3 { background: #7d6608; }
+  .c-eu h3 { background: #1b4f72; } .c-me h3 { background: #6c3483; }
+  .c-af h3 { background: #7e5109; } .c-sas h3 { background: #117a65; }
+  .c-eas h3 { background: #1a5276; } .c-seas h3 { background: #2e7d32; }
+  .c-oc h3 { background: #0f766e; }
+
+  /* ---------- Timeline ---------- */
+  .timeline { background: #0e2a4e; color: #fff; padding: 4px 10px 5px;
+    flex: 0 0 auto; }
+  .timeline .t-title { font-size: 10px; font-weight: bold; letter-spacing: 3px;
+    color: #e8c33a; text-align: center; }
+  .timeline .slots { display: flex; gap: 10px; margin-top: 3px; }
+  .timeline .slot { flex: 1; }
+  .timeline .slot .h { font-size: 10px; font-weight: bold; color: #e8c33a;
+    letter-spacing: 1px; border-bottom: 1px solid #3a5a7d; padding-bottom: 1px; }
+  .timeline .slot p { font-size: 10px; line-height: 1.3; color: #e6edf5;
+    margin-top: 2px; }
+
+  /* ---------- Reported Sunday ---------- */
+  .reported { background: #fdf6e3; border: 1px solid #d8c98a; padding: 5px 8px 6px;
+    flex: 0 0 auto; }
+  .reported h3 { font-size: 11.5px; letter-spacing: 1.5px; color: #7d6608;
+    text-align: center; }
+  .reported h3 span { font-weight: normal; font-size: 10px; color: #8a7a3a; }
+  .reported .cols { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 4px 12px; margin-top: 4px; }
+  .reported .item { font-size: 10px; line-height: 1.2; margin-bottom: 2px; }
+  .reported .item b { display: block; }
+  .reported .item i { font-style: normal; color: #8a7a3a; font-size: 9px; }
+
+  /* ---------- Footer ---------- */
+  .footer { background: #0e2a4e; color: #fff; text-align: center;
+    padding: 5px 12px; flex: 0 0 auto; }
+  .footer .check { font-size: 10.5px; font-weight: bold; line-height: 1.3; }
+  .footer .src { font-size: 9.5px; color: #cdd8e6; margin-top: 3px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="masthead">
+    <h1>THE WORLD IN ONE DAY</h1>
+    <div class="date">SUNDAY 29 NOVEMBER 2026</div>
+    <div class="sub">49 stories from 9 regions &mdash; one day, one front page</div>
+  </header>
+
+  <section class="leads">
+    <div class="lead">
+      <div class="kicker">LEAD &middot; EUROPE</div>
+      <h2>Spain votes in snap election as PP leads tight race</h2>
+      <p>Polls open 09:00&ndash;20:00; 176 seats for a majority. PP ~31&ndash;32%, PSOE ~29&ndash;31%, Vox ~17&ndash;19%.</p>
+    </div>
+    <div class="lead">
+      <div class="kicker">LEAD &middot; MIDDLE EAST</div>
+      <h2>Iran says two tankers hit mines in Strait of Hormuz</h2>
+      <p>IRGC Navy claim, Sunday morning: one supertanker carried 2m+ barrels near Khasab, a second in the eastern strait.</p>
+    </div>
+    <div class="lead">
+      <div class="kicker">LEAD &middot; EAST ASIA <span class="tag">REPORTED 29 NOV</span></div>
+      <h2>Taiwan final count: KMT 11, DPP 10 top posts</h2>
+      <p>Vote was Saturday; final count reported Sunday. Chiang Wan-an re-elected in Taipei with 53.7% of the vote.</p>
+    </div>
+  </section>
+
+  <section class="map">
+    <div class="map-title">THE DAY ON THE MAP</div>
+    <svg viewBox="0 0 1000 56" preserveAspectRatio="none">
+      <rect x="0" y="0" width="1000" height="56" fill="#dcebf5"/>
+      <path d="M58 10 Q110 2 170 8 Q230 12 252 22 Q240 34 190 38 Q120 42 80 34 Q56 24 58 10 Z" fill="#c9dcc0" stroke="#9db894"/>
+      <path d="M268 6 Q288 2 300 8 Q296 16 278 16 Q264 12 268 6 Z" fill="#c9dcc0" stroke="#9db894"/>
+      <path d="M218 42 Q250 38 268 46 Q262 56 238 56 Q218 52 218 42 Z" fill="#c9dcc0" stroke="#9db894"/>
+      <path d="M468 12 Q492 6 512 12 Q516 22 496 26 Q472 24 468 12 Z" fill="#c9dcc0" stroke="#9db894"/>
+      <path d="M478 30 Q510 26 528 36 Q524 52 498 54 Q478 48 478 30 Z" fill="#c9dcc0" stroke="#9db894"/>
+      <path d="M540 10 Q620 2 700 8 Q760 14 770 26 Q720 40 650 40 Q580 38 548 28 Q536 18 540 10 Z" fill="#c9dcc0" stroke="#9db894"/>
+      <ellipse cx="712" cy="48" rx="14" ry="5" fill="#c9dcc0" stroke="#9db894"/>
+      <ellipse cx="742" cy="50" rx="10" ry="4" fill="#c9dcc0" stroke="#9db894"/>
+      <path d="M806 44 Q840 38 868 44 Q862 54 832 54 Q808 52 806 44 Z" fill="#c9dcc0" stroke="#9db894"/>
+      <g font-family="Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle">
+        <circle cx="150" cy="24" r="8" fill="#a93226"/><text x="150" y="28" fill="#fff">1</text>
+        <circle cx="244" cy="48" r="8" fill="#7d6608"/><text x="244" y="52" fill="#fff">2</text>
+        <circle cx="492" cy="18" r="8" fill="#1b4f72"/><text x="492" y="22" fill="#fff">3</text>
+        <circle cx="548" cy="32" r="8" fill="#6c3483"/><text x="548" y="36" fill="#fff">4</text>
+        <circle cx="502" cy="44" r="8" fill="#7e5109"/><text x="502" y="48" fill="#fff">5</text>
+        <circle cx="636" cy="34" r="8" fill="#117a65"/><text x="636" y="38" fill="#fff">6</text>
+        <circle cx="716" cy="24" r="8" fill="#1a5276"/><text x="716" y="28" fill="#fff">7</text>
+        <circle cx="726" cy="48" r="8" fill="#2e7d32"/><text x="726" y="52" fill="#fff">8</text>
+        <circle cx="838" cy="48" r="8" fill="#0f766e"/><text x="838" y="52" fill="#fff">9</text>
+      </g>
+    </svg>
+    <div class="legend">1 North America &middot; 2 South America &middot; 3 Europe &middot; 4 Middle East &middot; 5 Africa &middot; 6 South Asia &middot; 7 East Asia &middot; 8 Southeast Asia &middot; 9 Oceania</div>
+  </section>
+
+  <section class="grid">
+    <div class="region c-na">
+      <h3>1 &middot; NORTH AMERICA <span class="n">3 STORIES</span></h3>
+      <ul>
+        <li><b>Son scores twice as LAFC win MLS playoff tie</b><span>LAFC advance in the playoffs</span></li>
+        <li><b>Honduras bus crash kills at least nine, 28 hurt</b><span>Crash near Siguatepeque</span></li>
+        <li><b>49ers rule out Purdy; Mac Jones to start Sunday</b><span>Purdy out with an ankle injury</span></li>
+      </ul>
+    </div>
+    <div class="region c-eu">
+      <h3>3 &middot; EUROPE <span class="n">4 STORIES</span></h3>
+      <ul>
+        <li class="note">Lead story above: Spain votes</li>
+        <li><b>Zelenskyy: Russia fired 1,960 drones in a week</b><span>Plus 1,600+ guided bombs, 8 missiles</span></li>
+        <li><b>Russia claims 1,246 Ukrainian drones downed overnight</b></li>
+        <li><b>Swiss voters back easing arms exports, polls show</b><span>Early projection: 54% yes</span></li>
+      </ul>
+    </div>
+    <div class="region c-me">
+      <h3>4 &middot; MIDDLE EAST <span class="n">4 STORIES</span></h3>
+      <ul>
+        <li class="note">Lead story above: Hormuz mine claim</li>
+        <li><b>Netanyahu, Eisenkot meet on rotating premiership</b><span>Met Sunday morning in Jerusalem</span></li>
+        <li><b>Settlers burn 30 cars in West Bank village</b><span>One man killed in Surif</span></li>
+        <li><b>UN chief condemns Gaza strike that killed two MSF staff</b></li>
+      </ul>
+    </div>
+    <div class="region c-af">
+      <h3>5 &middot; AFRICA <span class="n">6 STORIES</span></h3>
+      <ul>
+        <li><b>SERAP gives INEC 7 days to release BVAS audit</b></li>
+        <li><b>Kenya shilling, forex reserves dip, Ruto under pressure</b></li>
+        <li><b>Obi: I will jail anyone involved in corruption</b></li>
+        <li><b>Sifuna rallies diaspora for credible 2027 polls</b></li>
+        <li><b>Africa bets on health sovereignty at CPHIA 2026</b></li>
+        <li><b>Tanzania, Nigeria plan first Africa women&rsquo;s health meet</b></li>
+      </ul>
+    </div>
+    <div class="region c-sas">
+      <h3>6 &middot; SOUTH ASIA <span class="n">6 STORIES</span></h3>
+      <ul>
+        <li><b>SUV crash kills 13 in Jharkhand, India</b><span>Five women and two children among dead</span></li>
+        <li><b>Modi: drug abuse a major challenge for youth</b><span>140th Mann Ki Baat episode, Sunday</span></li>
+        <li><b>Andhra panchayat polls open in second phase</b><span>Polls 07:00, count from 14:00</span></li>
+        <li><b>India bowled out for 246 in Christchurch Test</b><span>Jurel 88; Jamieson 4/69</span></li>
+        <li><b>Delhi air stays very unhealthy at AQI 283</b></li>
+        <li><b>Modi hits back in delimitation row with video message</b></li>
+      </ul>
+    </div>
+    <div class="region c-eas">
+      <h3>7 &middot; EAST ASIA <span class="n">7 STORIES</span></h3>
+      <ul>
+        <li><b>Hong Kong warehouse fire triggers No. 3 alarm</b><span>Tsing Yi blaze, alarm at 17:36</span></li>
+        <li><b>Kim Jong Un may visit China for Xi summit in December</b></li>
+        <li><b>South Korea R&amp;D spending rose 6.3% in 2025</b></li>
+        <li><b>China: reunification cannot be stopped, Beijing says</b></li>
+        <li><b>Seoul spy agency denies giving China intel on Taiwan</b></li>
+        <li><b>Korea, Cambodia police net 289 scam suspects</b></li>
+        <li><b>Fisherman missing after vessels collide off Incheon</b><span>Captain missing; search ordered</span></li>
+      </ul>
+    </div>
+    <div class="region c-sa">
+      <h3>2 &middot; SOUTH AMERICA <span class="n">0 SAME-DAY</span></h3>
+      <ul>
+        <li class="note">South America had no same-day event: its 3 stories are in REPORTED SUNDAY below.</li>
+      </ul>
+    </div>
+    <div class="region c-seas">
+      <h3>8 &middot; SOUTHEAST ASIA <span class="n">2 STORIES</span></h3>
+      <ul>
+        <li><b>Philippines challenges Chinese vessel over survey</b><span>Protest over &ldquo;illegal&rdquo; survey</span></li>
+        <li><b>Anwar urges Loke to stay on as transport minister</b></li>
+      </ul>
+    </div>
+    <div class="region c-oc">
+      <h3>9 &middot; OCEANIA <span class="n">1 STORY</span></h3>
+      <ul>
+        <li><b>Feeney wins first Supercars title in Adelaide finale</b><span>Wins by 43 points over Matt Payne</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="timeline">
+    <div class="t-title">DAY IN UTC</div>
+    <div class="slots">
+      <div class="slot"><div class="h">00&ndash;06 UTC</div><p>Andhra polls open &middot; Incheon collision, fisherman missing</p></div>
+      <div class="slot"><div class="h">06&ndash;12 UTC</div><p>Spain polls open &middot; Netanyahu&ndash;Eisenkot meet &middot; Hong Kong fire alarm &middot; Hormuz mine claim</p></div>
+      <div class="slot"><div class="h">12&ndash;18 UTC</div><p>Swiss vote backs easing arms exports &middot; Zelenskyy: 1,960 drones in a week</p></div>
+      <div class="slot"><div class="h">18&ndash;24 UTC</div><p>Spain polls close 20:00 Madrid &middot; Taiwan final count reported</p></div>
+    </div>
+  </section>
+
+  <section class="reported">
+    <h3>REPORTED SUNDAY <span>&mdash; first reported 29 Nov (events earlier)</span></h3>
+    <div class="cols">
+      <div>
+        <div class="item"><b>Palmeiras lift fourth Libertadores, Brazil pass Argentina</b><i>Final Sat; reported Sun</i></div>
+        <div class="item"><b>Tribunal rejects Argentina&rsquo;s Falklands oil bid 18&ndash;3</b><i>Ruling Sat; reported Sun</i></div>
+        <div class="item"><b>South America plans $18B gas, power integration</b><i>Study Fri; reported Sun</i></div>
+        <div class="item"><b>Macy&rsquo;s 100th parade finally marches, two days late</b><i>Parade Sat; reported Sun</i></div>
+      </div>
+      <div>
+        <div class="item"><b>Beach Boys&rsquo; Mike Love dies at 85</b><i>Died Sat night; obituary Sun</i></div>
+        <div class="item"><b>Victoria Coalition landslide ends 12 years of Labor</b><i>Vote Sat; count reported Sun</i></div>
+        <div class="item"><b>Bondi hero Ahmed al-Ahmed receives Cross of Valour</b><i>Announced Sat; wire Sun</i></div>
+        <div class="item"><b>Japan births rise for first time in 11 years</b><i>Data Fri; reported Sun</i></div>
+      </div>
+      <div>
+        <div class="item"><b>Taiwan final count: KMT 11, DPP 10 top posts</b><i>Vote Sat; count reported Sun</i></div>
+        <div class="item"><b>Myanmar airstrikes kill 60+, AFP reports</b><i>Strikes over 3 days; report Sun</i></div>
+        <div class="item"><b>Duterte trial opens Monday; families fly to The Hague</b><i>Preview Sun; trial Mon</i></div>
+        <div class="item"><b>Tens of thousands rally for EU in Tbilisi</b><i>Rally Sat night; reported Sun</i></div>
+      </div>
+      <div>
+        <div class="item"><b>Bellingham banned after Alav&eacute;s shock Real Madrid</b><i>Match Sat; ban Sun</i></div>
+        <div class="item"><b>Afghanistan school blast kills 10 students</b><i>Blast likely Sat; follow-up Sun</i></div>
+        <div class="item"><b>Pakistan sends troops to Saudi Arabia</b><i>Departure Sat; reported Sun</i></div>
+        <div class="item"><b>Uganda starts Africa&rsquo;s first mRNA Ebola vaccine trial</b><i>Announced Fri; reported Sun</i></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="check">DATE CHECK &mdash; All 49 stories first reported 29 November 2026, checked against sources dated 29 Nov 2026. Stories in REPORTED SUNDAY happened earlier and were first reported on 29 Nov.</div>
+    <div class="src">Sources: Reuters &middot; Tasnim &middot; Yonhap &middot; Korea JoongAng Daily &middot; NME &middot; AFP &middot; OneTurn &middot; info.gov.hk</div>
+  </footer>
+
+</div>
+</body>
+</html>
